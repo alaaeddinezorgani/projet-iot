@@ -26,13 +26,19 @@
     "group": "G2",
     "student_id": "222231214911",
     "email": "tmerouane619@gmail.com"
-  }
-
+  },
   {
-  "number": 5,
-  "name": "Mohamed Abedallah Mesbahi",
-  "group": "G3",
-  "student_id": "222231266218",
-  "email": "muhammadabedalahmesbahi@gmail.com"
-}
+    "number": 5,
+    "name": "Mohamed Abedallah Mesbahi",
+    "group": "G3",
+    "student_id": "222231266218",
+    "email": "muhammadabedalahmesbahi@gmail.com"
+  },
+  {
+    "number": 6,
+    "name": "Nacer Yousfi",
+    "group": "G3",
+    "student_id": "222231483811",
+    "email": "naceryousfi007@gmail.com"
+  }
 ]
