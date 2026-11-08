@@ -1,0 +1,16 @@
+{
+  "eval_script": null,
+  "git_commit": null,
+  "formats": {
+    "pt": {
+      "acc_per_batch": null,
+      "acc_mean": 0.956,
+      "macro_f1": 0.9559971838197645
+    },
+    "onnx": {
+      "acc_per_batch": null,
+      "acc_mean": 0.956,
+      "macro_f1": 0.9559971838197645
+    }
+  }
+}

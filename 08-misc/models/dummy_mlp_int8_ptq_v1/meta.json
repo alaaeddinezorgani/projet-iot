@@ -1,0 +1,47 @@
+{
+  "name": "dummy_mlp_int8_ptq_v1",
+  "author": "yassine",
+  "date": "2026-11-08",
+  "base_model": "dummy_mlp_fp32_v1",
+  "arch": "MLP",
+  "arch_cfg": {
+    "in_dim": 3,
+    "hidden": [
+      16,
+      16
+    ],
+    "out_dim": 2
+  },
+  "input_shape": [
+    1,
+    3
+  ],
+  "input_dtype": "float32",
+  "num_classes": 2,
+  "preprocessing": null,
+  "data": {
+    "dataset": "synthetic (sklearn make_classification, random_state=42)",
+    "train_batches": null,
+    "val_batches": null,
+    "test_batches": null
+  },
+  "seed": 42,
+  "training": null,
+  "compression": {
+    "method": "ptq",
+    "mode": "static",
+    "per_channel": true,
+    "calib_samples": 200,
+    "input_scale": null,
+    "input_zero_point": null,
+    "quant_format": "QDQ",
+    "weight_dtype": "int8",
+    "activation_dtype": "int8",
+    "tool": "onnxruntime 1.31.1 quantize_static"
+  },
+  "edge_deployable": false,
+  "formats": [
+    "onnx"
+  ],
+  "notes": "Static PTQ of dummy_mlp_fp32_v1 with onnxruntime (QDQ). Calibration: 200 random training samples (seed 42, indices in calib_indices.npy). The model keeps float32 input/output (quantize/dequantize nodes are inside the graph), so no input scale is recorded. No TFLite export. No fine-tuning (no train_log.csv), not PyTorch-based (no model.pt), no scaler."
+}

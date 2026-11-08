@@ -1,0 +1,8 @@
+method: ptq
+mode: dynamic
+per_channel: false
+weight_type: QInt8
+calib_samples: null
+tool: onnxruntime 1.31.1
+teacher: null
+sparsity: null

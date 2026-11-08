@@ -1,0 +1,12 @@
+method: ptq
+mode: static
+per_channel: true
+quant_format: QDQ
+weight_type: QInt8
+activation_type: QInt8
+calib_samples: 200
+calib_seed: 42
+calib_source: random subset of the training set
+tool: onnxruntime 1.31.1
+teacher: null
+sparsity: null

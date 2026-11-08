@@ -1,0 +1,46 @@
+{
+  "name": "dummy_mlp_fp16_ptq_v1",
+  "author": "yassine",
+  "date": "2026-11-08",
+  "base_model": "dummy_mlp_fp32_v1",
+  "arch": "MLP",
+  "arch_cfg": {
+    "in_dim": 3,
+    "hidden": [
+      16,
+      16
+    ],
+    "out_dim": 2
+  },
+  "input_shape": [
+    1,
+    3
+  ],
+  "input_dtype": "float32",
+  "num_classes": 2,
+  "preprocessing": null,
+  "data": {
+    "dataset": "synthetic (sklearn make_classification, random_state=42)",
+    "train_batches": null,
+    "val_batches": null,
+    "test_batches": null
+  },
+  "seed": 42,
+  "training": null,
+  "compression": {
+    "method": "ptq",
+    "mode": "fp16_weights",
+    "per_channel": null,
+    "calib_samples": null,
+    "input_scale": null,
+    "input_zero_point": null,
+    "weight_dtype": "float16",
+    "activation_dtype": "float32",
+    "tool": "onnx 1.23.2 (manual weight conversion)"
+  },
+  "edge_deployable": false,
+  "formats": [
+    "onnx"
+  ],
+  "notes": "Float16 weight storage of dummy_mlp_fp32_v1: every float32 weight is stored as float16 and converted back to float32 by a Cast node at load time, so computation is in float32 (onnxruntime CPU does not reliably run float16 operators). No calibration data needed. No TFLite export. No fine-tuning (no train_log.csv), not PyTorch-based (no model.pt), no scaler."
+}

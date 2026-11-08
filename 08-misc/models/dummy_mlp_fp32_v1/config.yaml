@@ -1,0 +1,8 @@
+optimizer: Adam
+lr: 0.01
+epochs: 100
+batch_size: 4000
+loss: CrossEntropyLoss
+scheduler: null
+early_stopping: null
+seed: 42

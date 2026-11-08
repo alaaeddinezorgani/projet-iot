@@ -1,0 +1,8 @@
+method: ptq
+mode: fp16_weights
+weight_dtype: float16
+compute_dtype: float32
+calib_samples: null
+tool: onnx 1.23.2
+teacher: null
+sparsity: null

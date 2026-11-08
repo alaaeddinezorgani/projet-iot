@@ -1,0 +1,13 @@
+{
+  "params": 370,
+  "size_kb": {
+    "onnx": 1.72
+  },
+  "latency_ms_median": {
+    "device": "Intel(R) Xeon(R) CPU @ 2.20GHz (Colab, ONNX Runtime)",
+    "runs": 100,
+    "warmup": 10,
+    "value": 0.0192
+  },
+  "edge": null
+}
