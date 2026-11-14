@@ -1,6 +1,6 @@
 #set document(
   title: "Design and Implementation of an IoT Gas Monitoring and Detection System",
-  author: "Master's Student",
+  author: "Mesbahi Mohamed Abedullah",
 )
 
 #set page(
@@ -25,9 +25,9 @@
   #v(1.5cm)
   #line(length: 75%)
   #v(1cm)
-  *Prepared by:* Master's Student
+  *Prepared by:* Mesbahi Mohamed Abedullah
   #v(0.4cm)
-  *Program:* Master's in Computer Science / Artificial Intelligence
+  *Program:* Master's in Applied Artificial Intelligence
   #v(0.4cm)
   *Academic year:* 2026–2027
   #v(1.5cm)
@@ -40,7 +40,7 @@
 
 #pagebreak()
 
-= Abstract
+#heading(numbering: none)[Abstract]
 
 The Internet of Things (IoT) makes it possible to connect sensors, embedded systems and applications in order to collect, transmit and exploit data. In the field of environmental monitoring, this technology can be used to track the presence of certain gases and detect situations that require special attention.
 
@@ -50,7 +50,7 @@ The acquired data is intended to be transmitted via the MQTT protocol to a remot
 
 A literature review of four scientific works allows this architecture to be compared with similar IoT systems using MQ sensors, ESP32 boards and communication platforms.
 
-* Keywords: IoT, ESP32, MQ-2, MQ-7, MQ-135, MQTT, HiveMQ, Mosquitto, Python, Streamlit, gas detection.
+*Keywords:* IoT, ESP32, MQ-2, MQ-7, MQ-135, MQTT, HiveMQ, Mosquitto, Python, Streamlit, gas detection.
 
 = General Introduction
 
@@ -88,26 +88,26 @@ The system relies on several hardware and software components that ensure data a
 #align(center)[
   #box(
     width: 90%,
-    border: 1pt + gray,
+    stroke: 1pt + gray,
     radius: 5pt,
-    padding: 12pt,
+    inset: 12pt,
   )[
     #align(center)[
-      #strong[Gas sensors]
-      MQ-2 · MQ-7 · MQ-135
-      #text(size: 17pt)[↓]
-      #strong[ESP32 board]
-      Measurement acquisition and processing
-      #text(size: 17pt)[↓]
-      #strong[Wi-Fi and MQTT]
-      #text(size: 17pt)[↓]
-      #strong[HiveMQ broker]
-      #text(size: 17pt)[↓]
-      #strong[Python relay]
-      #text(size: 17pt)[↓]
-      #strong[Mosquitto in Docker]
-      #text(size: 17pt)[↓]
-      #strong[Streamlit application]
+      #strong[Gas sensors] \
+      MQ-2 · MQ-7 · MQ-135 \
+      #text(size: 17pt)[↓] \
+      #strong[ESP32 board] \
+      Measurement acquisition and processing \
+      #text(size: 17pt)[↓] \
+      #strong[Wi-Fi and MQTT] \
+      #text(size: 17pt)[↓] \
+      #strong[HiveMQ broker] \
+      #text(size: 17pt)[↓] \
+      #strong[Python relay] \
+      #text(size: 17pt)[↓] \
+      #strong[Mosquitto in Docker] \
+      #text(size: 17pt)[↓] \
+      #strong[Streamlit application] \
       Data visualization
     ]
   ]
@@ -158,7 +158,7 @@ In our system, the MQ-135 complements the other two sensors by providing additio
   columns: (1fr, 2fr, 2fr),
   inset: 7pt,
   stroke: 0.5pt,
-  [#strong[Sensor]], [#strong[Main function]], [#strong[Use in the project]],
+  table.header[*Sensor*][*Main function*][*Use in the project*],
   [MQ-2], [Combustible gases and smoke], [Monitoring of combustible gases],
   [MQ-7], [Carbon monoxide (CO)], [CO monitoring],
   [MQ-135], [General air quality and several compounds], [Complementary air monitoring],
@@ -215,14 +215,14 @@ The dashboard aims to display the received measurements, track their evolution a
 
 The overall operation of the system is organized into several steps.
 
-1. The sensors measure the parameters related to the presence of gas and air quality.
-2. The ESP32 acquires the analog values.
-3. The measurements are organized into a structured message.
-4. The ESP32 publishes the message to HiveMQ over MQTT.
-5. The Python program receives the message from HiveMQ.
-6. The Python program republishes the message to Mosquitto.
-7. The Streamlit application retrieves the information from Mosquitto.
-8. The data is displayed on the dashboard.
++ The sensors measure the parameters related to the presence of gas and air quality.
++ The ESP32 acquires the analog values.
++ The measurements are organized into a structured message.
++ The ESP32 publishes the message to HiveMQ over MQTT.
++ The Python program receives the message from HiveMQ.
++ The Python program republishes the message to Mosquitto.
++ The Streamlit application retrieves the information from Mosquitto.
++ The data is displayed on the dashboard.
 
 == Data Acquisition
 
@@ -345,7 +345,7 @@ The relationship with our project is direct in terms of the hardware used, since
 
 A possible evolution of our system would be to add a classification step based on the collected data. A Machine Learning model could thus learn to distinguish different measurement profiles, provided a representative and properly labeled dataset is available.
 
-== Article 3: CO and CO2 Monitoring System with MQ-7 and MQ-135
+== Article 3: CO and CO#sub[2] Monitoring System with MQ-7 and MQ-135
 
 Kurniawan, Sulistiyanti and Murdika proposed in 2023 a monitoring system using the MQ-7 and MQ-135 sensors [3].
 
@@ -357,7 +357,7 @@ The relationship with our project lies in the use of the MQ-7 and MQ-135 as well
 
 The main difference concerns the method of communication and visualization. The article uses Telegram for notifications, whereas our architecture relies on MQTT, HiveMQ, Mosquitto and Streamlit.
 
-It should be noted that the CO2 indications associated with the MQ-135 in this article correspond to the application presented by its authors. A reliable CO2 measurement requires an appropriate calibration and validation method.
+It should be noted that the CO#sub[2] indications associated with the MQ-135 in this article correspond to the application presented by its authors. A reliable CO#sub[2] measurement requires an appropriate calibration and validation method.
 
 == Article 4: IoT-Based Kitchen Monitoring System with ESP32 and Firebase Realtime
 
@@ -377,12 +377,12 @@ Our project adopts a different approach for communication and visualization. Ins
   columns: (1.25fr, 1fr, 1fr, 1.3fr),
   inset: 5pt,
   stroke: 0.5pt,
-  [#strong[Work]], [#strong[Sensors]], [#strong[Board]], [#strong[Communication / platform]],
+  table.header[*Work*][*Sensors*][*Board*][*Communication / platform*],
   [Easterline et al. (2024)], [MQ-2, MQ-7, MQ-8, MQ-135], [ESP32], [IoT platform and visualization],
   [Sari (2026)], [MQ-2, MQ-7, MQ-135], [ESP32], [Firebase and SVM],
   [Kurniawan et al. (2023)], [MQ-7, MQ-135], [ESP32], [Telegram],
   [Rahayu et al. (2026)], [MQ-2, MQ-135, DHT11, LDR], [ESP32], [Firebase and Android],
-  [Our project], [MQ-2, MQ-7, MQ-135], [ESP32], [HiveMQ, Python, Mosquitto and Streamlit],
+  [*Our project*], [MQ-2, MQ-7, MQ-135], [ESP32], [HiveMQ, Python, Mosquitto and Streamlit],
 )
 
 == Relationship Between the Scientific Works and Our Project
@@ -484,12 +484,12 @@ The literature review identified several similar works using MQ sensors, the ESP
 
 The next steps mainly concern the experimental validation of the three sensors, their calibration and the improvement of measurement processing. The eventual integration of a Machine Learning model could then make it possible to move from simple monitoring to intelligent data analysis.
 
-= References
+#heading(numbering: none)[References]
 
-[1] L. M. Easterline, A.-Z. R. Putri, P. S. Atmaja, A. L. Dewi et A. Prasetyo, "Smart Air Monitoring with IoT-based MQ-2, MQ-7, MQ-8, and MQ-135 Sensors using NodeMCU ESP32," #emph[Procedia Computer Science], vol. 245, pp. 815–824, 2024. doi: 10.1016/j.procs.2024.10.308.
+[1] L. M. Easterline, A.-Z. R. Putri, P. S. Atmaja, A. L. Dewi and A. Prasetyo, "Smart Air Monitoring with IoT-based MQ-2, MQ-7, MQ-8, and MQ-135 Sensors using NodeMCU ESP32," #emph[Procedia Computer Science], vol. 245, pp. 815–824, 2024. doi: 10.1016/j.procs.2024.10.308.
 
 [2] M. E. B. Sari, "Sistem Deteksi dan Klasifikasi Kebocoran Gas Berbasis Internet of Things dan Machine Learning Menggunakan Support Vector Machine," #emph[Jurnal Informatika dan Teknik Elektro Terapan], vol. 14, no. 3, 2026. doi: 10.23960/jitet.v14i3.9932.
 
-[3] D. Kurniawan, S. R. Sulistiyanti et U. Murdika, "Sistem Pemantau Gas Karbon Monoksida (CO) dan Karbon Dioksida (CO2) Menggunakan Sensor MQ7 dan MQ-135 Terintegrasi Telegram," #emph[Jurnal Informatika dan Teknik Elektro Terapan], vol. 11, no. 2, pp. 200–206, 2023. doi: 10.23960/jitet.v11i2.2963.
+[3] D. Kurniawan, S. R. Sulistiyanti and U. Murdika, "Sistem Pemantau Gas Karbon Monoksida (CO) dan Karbon Dioksida (CO2) Menggunakan Sensor MQ7 dan MQ-135 Terintegrasi Telegram," #emph[Jurnal Informatika dan Teknik Elektro Terapan], vol. 11, no. 2, pp. 200–206, 2023. doi: 10.23960/jitet.v11i2.2963.
 
-[4] F. Rahayu, A. Octa et H. Hardiyanto, "IoT-Based Kitchen Monitoring System with ESP32 and Firebase Realtime," #emph[ELKOMIKA: Jurnal Teknik Energi Elektrik, Teknik Telekomunikasi, dan Teknik Elektronika], vol. 14, no. 1, 2026. doi: 10.26760/elkomika.v14i1.96.
+[4] F. Rahayu, A. Octa and H. Hardiyanto, "IoT-Based Kitchen Monitoring System with ESP32 and Firebase Realtime," #emph[ELKOMIKA: Jurnal Teknik Energi Elektrik, Teknik Telekomunikasi, dan Teknik Elektronika], vol. 14, no. 1, 2026. doi: 10.26760/elkomika.v14i1.96.
