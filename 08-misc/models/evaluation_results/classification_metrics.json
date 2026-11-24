@@ -1,0 +1,34 @@
+[
+    {
+        "model": "FP32",
+        "accuracy": 0.956,
+        "precision_macro": 0.9561167658920684,
+        "recall_macro": 0.956,
+        "f1_macro": 0.9559971838197644,
+        "agreement_with_fp32": 1.0
+    },
+    {
+        "model": "FP16",
+        "accuracy": 0.956,
+        "precision_macro": 0.9561167658920684,
+        "recall_macro": 0.956,
+        "f1_macro": 0.9559971838197644,
+        "agreement_with_fp32": 1.0
+    },
+    {
+        "model": "INT8_static",
+        "accuracy": 0.953,
+        "precision_macro": 0.9530163085871092,
+        "recall_macro": 0.953,
+        "f1_macro": 0.952999576996193,
+        "agreement_with_fp32": 0.993
+    },
+    {
+        "model": "INT8_dynamic",
+        "accuracy": 0.952,
+        "precision_macro": 0.9520289298515106,
+        "recall_macro": 0.952,
+        "f1_macro": 0.9519992319877119,
+        "agreement_with_fp32": 0.992
+    }
+]

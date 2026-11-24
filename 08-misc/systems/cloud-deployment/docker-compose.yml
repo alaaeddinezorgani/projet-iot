@@ -1,0 +1,8 @@
+
+services:
+  fp32-api:
+    build: .
+    container_name: fp32-cloud-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
