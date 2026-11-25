@@ -1,0 +1,27 @@
+model_name: gas_mlp_fp32_v1
+architecture:
+  type: MLP
+  in_dim: 128
+  hidden: 64
+  out_dim: 6
+training:
+  epochs: 40
+  batch_size: 64
+  lr: 0.001
+  optimizer: Adam
+  seed: 42
+dataset:
+  name: UCI gas sensor drift
+  train_batches:
+  - 1
+  - 2
+  val_batches:
+  - 3
+  test_batches:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
