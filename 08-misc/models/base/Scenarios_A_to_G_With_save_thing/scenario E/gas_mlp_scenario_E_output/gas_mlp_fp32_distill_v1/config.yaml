@@ -1,0 +1,17 @@
+model_name: gas_mlp_fp32_distill_v1
+base_model: gas_mlp_fp32_v1
+architecture:
+  type: MLP
+  in_dim: 128
+  hidden: 32
+  out_dim: 6
+training:
+  epochs: 50
+  batch_size: 64
+  lr: 0.001
+  seed: 42
+compression:
+  method: distill
+  teacher_arch: MLP(128,256,128,6)
+  temperature: 4.0
+  alpha: 0.7

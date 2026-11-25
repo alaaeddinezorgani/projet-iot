@@ -1,0 +1,12 @@
+model_name: gas_mlp_int8_qat_v1
+base_model: gas_mlp_fp32_v1
+training:
+  epochs: 15
+  batch_size: 64
+  lr: 0.0001
+  seed: 42
+compression:
+  method: qat
+  precision: int8
+  per_channel: true
+  calib_samples: 500

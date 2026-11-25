@@ -1,0 +1,12 @@
+model_name: gas_mlp_fp32_prune_v1
+base_model: gas_mlp_fp32_v1
+training:
+  epochs: 20
+  batch_size: 64
+  lr: 0.0005
+  seed: 42
+compression:
+  method: prune
+  type: global_l1_unstructured
+  target_sparsity: 0.5
+  actual_sparsity: 0.5
