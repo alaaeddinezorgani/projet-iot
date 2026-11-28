@@ -1,0 +1,4 @@
+variant,file_KB,acc_mean,macroF1_mean,agree_mean,flips_total
+FP32,402.9,0.3856,0.245,1.0,0
+INT8 static per-tensor,120.1,0.3882,0.2493,0.9793,101
+INT8 static per-channel,126.8,0.3876,0.249,0.9771,102
