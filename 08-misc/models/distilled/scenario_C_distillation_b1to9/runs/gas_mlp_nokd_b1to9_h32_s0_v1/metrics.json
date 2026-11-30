@@ -1,0 +1,13 @@
+{
+  "eval_script": "Scenario_C_Distillation_b1to9.ipynb",
+  "git_commit": "unknown",
+  "formats": {
+    "onnx": {
+      "acc_per_batch": {
+        "10": 0.6964
+      },
+      "acc_mean": 0.6964,
+      "macro_f1": 0.6998
+    }
+  }
+}
