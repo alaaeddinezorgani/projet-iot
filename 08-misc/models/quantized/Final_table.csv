@@ -1,9 +1,0 @@
-Model,variant,file_KB,acc_mean,agree_mean,flips_total
-Base (b1),FP32,402.9,0.3856,1.0,0
-Base (b1),INT8 static per-tensor,120.1,0.3882,0.9793,101
-Base (b1),INT8 static per-channel,126.8,0.3876,0.9771,102
-Base (b1),INT8 dynamic,114.3,0.3872,0.9924,34
-Best (b1to9),FP32,402.9,0.7294,1.0,0
-Best (b1to9),INT8 static per-tensor,120.1,0.6642,0.8344,411
-Best (b1to9),INT8 static per-channel,126.8,0.6617,0.8311,428
-Best (b1to9),INT8 dynamic (1 sample),114.3,0.7308,0.995,11
