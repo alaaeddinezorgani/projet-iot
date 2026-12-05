@@ -1,21 +1,18 @@
-Compression Under Sensor Shift - Results Package
-================================================
+Compression under sensor shift - results package (quantization)
+================================================================
+01_Base_Model/        CSVs and plots, base model (trained on batch 1, tested on batches 2-10)
+02_Best_Model/        CSVs and plots, best model (trained on batches 1-9, tested on batch 10)
+calibration_sweep_both.csv, plot_batch10_both_models.*  same protocol on both models, batch 10, 5 seeds
+03_Size_Summary.csv   measured file sizes for both models
+04_Final_Summary_Table.csv  batch-10 table for both models (static INT8: mean and range over 5 calibration sets of 416 rows)
+06_Quantized_ONNX_Models/  FP32 + 3 INT8 variants + scaler + metadata for each model
+07_Code/              the notebook
 
-Folders:
-  Base/          	-> CSVs and plots for the base model (trained on batch 1)
-  Best/          	-> CSVs and plots for the best model (trained on batches 1-9)
-  Size_summary.csv      -> File size and weight bytes for all variants
-  Final_table.csv       -> The 8-row comparison table (FP32 vs Static vs Dynamic)
-  six_panel_plot.png    -> 6-panel accuracy comparison
-  ONNX models/ 		-> The actual INT8 models ready for Edge deployment
-    Base_b1/            -> Base model (FP32 + 3 INT8 variants + scaler + metadata)
-    Best_b1to9/         -> Best model (FP32 + 3 INT8 variants + scaler + metadata)
-Key numbers:
-  - FP32 base:    403 KB, 38.56% accuracy on batch 2-10
-  - FP32 best:    403 KB, 72.94% accuracy on batch 10
-  - INT8 dynamic: 114 KB, 99.5% agreement with FP32, works on both models
-  - INT8 static:  collapses on best model when calibrated on >512 rows
-Authors:
-
-Big thanks to Yassino , claude , deepseek 
-using AI in the right way is a great talent.
+Key results (batch 10 unless stated):
+- Both FP32 models reproduce the reference metrics exactly.
+- Static INT8 with 64-416 calibration rows: agreement with FP32 0.95-0.97 on both models.
+- On the best model, static INT8 has high variance and degrades with very large calibration sets
+  (mean agreement 0.944 at 512 rows, 0.907 at 2048 rows, worst set 0.76). The base model is capped at 445 rows.
+- Dynamic INT8 (one sample at a time): 99.5% agreement on the best model, accuracy matches FP32 (p = 0.23).
+  Run on a whole batch, agreement is lower (best: 95.1%), because the activation range comes from the whole batch.
+- Limits: one best model, one test batch (also used to diagnose), 5 seeds.

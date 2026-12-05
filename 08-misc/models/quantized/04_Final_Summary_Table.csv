@@ -1,0 +1,9 @@
+model,variant,size_KB,acc_b10,agree_b10,flips_b10,acc_mean_b2_10,static_agree_416_5seeds,static_acc_416_5seeds
+Base (b1),FP32,402.9,0.3681,1.0,0,0.3856,,
+Base (b1),INT8 static per-tensor,120.1,0.3758,0.9694,56,0.3882,0.968 [0.965-0.969],0.376 [0.375-0.378]
+Base (b1),INT8 static per-channel,126.8,0.3758,0.97,48,0.3876,0.969 [0.967-0.970],0.376 [0.376-0.378]
+Base (b1),INT8 dynamic (1 sample),114.3,0.3728,0.985,23,0.3872,,
+Best (b1to9),FP32,402.9,0.7294,1.0,0,,,
+Best (b1to9),INT8 static per-tensor,120.1,0.6642,0.8344,411,,0.953 [0.902-0.972],0.728 [0.715-0.735]
+Best (b1to9),INT8 static per-channel,126.8,0.6617,0.8311,428,,0.955 [0.908-0.973],0.728 [0.719-0.736]
+Best (b1to9),INT8 dynamic (1 sample),114.3,0.7308,0.995,11,,,
