@@ -2,13 +2,15 @@ Compression under sensor shift - results package (quantization)
 ================================================================
 01_Base_Model/        CSVs and plots, base model (trained on batch 1, tested on batches 2-10)
 02_Best_Model/        CSVs and plots, best model (trained on batches 1-9, tested on batch 10)
-calibration_sweep_both.csv, plot_batch10_both_models.*  same protocol on both models, batch 10, 5 seeds
+calibration_sweep_both.csv, plot_batch10_both_models.csv, batch10_both_models.png  same protocol on both models,
+ batch 10, 5 seeds (MinMax and Percentile; Entropy gave the same ranges as MinMax and is not reported)
 03_Size_Summary.csv   measured file sizes for both models
 04_Final_Summary_Table.csv  batch-10 table for both models (static INT8: mean and range over 5 calibration sets of 416 rows)
 06_Quantized_ONNX_Models/  FP32 + 3 INT8 variants + scaler + metadata for each model
 07_Code/              the notebook
 
 Key results (batch 10 unless stated):
+- Packaged static INT8 models of the best model: calibrated with 416 random training rows (seed 100, indices in calib_indices.npy), one ordinary draw from the sweep.
 - Both FP32 models reproduce the reference metrics exactly.
 - Static INT8 with 64-416 calibration rows: agreement with FP32 0.95-0.97 on both models.
 - On the best model, static INT8 has high variance and degrades with very large calibration sets
