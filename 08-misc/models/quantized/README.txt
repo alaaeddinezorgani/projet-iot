@@ -5,12 +5,13 @@ Compression under sensor shift - results package (quantization)
 calibration_sweep_both.csv, plot_batch10_both_models.csv, batch10_both_models.png  same protocol on both models,
  batch 10, 5 seeds (MinMax and Percentile; Entropy gave the same ranges as MinMax and is not reported)
 03_Size_Summary.csv   measured file sizes for both models
-04_Final_Summary_Table.csv  batch-10 table for both models (static INT8: mean and range over 5 calibration sets of 416 rows)
+04_Final_Summary_Table.csv  batch-10 table for both models. Headline values for static INT8 are
+the mean [min-max] over 5 calibration sets of 416 rows (columns acc_b10, agree_b10, flips_b10). The packaged_* columns are the single run of the packaged ONNX files.
 06_Quantized_ONNX_Models/  FP32 + 3 INT8 variants + scaler + metadata for each model
 07_Code/              the notebook
 
 Key results (batch 10 unless stated):
-- Packaged static INT8 models of the best model: calibrated with 416 random training rows (seed 100, indices in calib_indices.npy), one ordinary draw from the sweep.
+- NOTE on packaged static models: the best model's static INT8 files (06_Quantized_ONNX_Models/Best_b1to9/static_int8_*.onnx) are calibrated with 416 random training rows (seed 100, indices in calib_indices.npy), a single draw. The headline results are the multi-seed sweep ranges (calibration_sweep_both.csv), not this single draw. The base model's static files are calibrated with all 445 rows of batch 1 (no sampling).
 - Both FP32 models reproduce the reference metrics exactly.
 - Static INT8 with 64-416 calibration rows: agreement with FP32 0.95-0.97 on both models.
 - On the best model, static INT8 has high variance and degrades with very large calibration sets
