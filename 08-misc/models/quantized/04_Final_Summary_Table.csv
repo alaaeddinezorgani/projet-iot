@@ -1,9 +1,9 @@
-model,variant,size_KB,acc_b10,agree_b10,flips_b10,acc_mean_b2_10
-Base (b1),FP32,402.9,0.3681,1.0,0,0.3856
-Base (b1),INT8 static per-tensor,120.1,0.3761 [0.3750-0.3778],0.9681 [0.9647-0.9694],61 [56-77],0.3882
-Base (b1),INT8 static per-channel,126.8,0.3762 [0.3758-0.3775],0.9694 [0.9672-0.9700],53 [48-70],0.3876
-Base (b1),INT8 dynamic (1 sample),114.3,0.3728,0.985,23,0.3872
-Best (b1to9),FP32,402.9,0.7294,1.0,0,
-Best (b1to9),INT8 static per-tensor,120.1,0.7280 [0.7153-0.7353],0.9528 [0.9019-0.9717],121 [70-257],
-Best (b1to9),INT8 static per-channel,126.8,0.7284 [0.7186-0.7356],0.9547 [0.9078-0.9731],117 [68-245],
-Best (b1to9),INT8 dynamic (1 sample),114.3,0.7308,0.995,11,
+model,variant,size_KB,acc_b10,agree_b10,flips_b10,acc_mean_b2_10,how_computed,packaged_model_calibration,packaged_acc_b10,packaged_agree_b10,packaged_flips_b10
+Base (b1),FP32,402.9,0.3681,1.0,0,0.3856,deterministic (no calibration sampling),none,,,
+Base (b1),INT8 static per-tensor,120.1,0.3761 [0.3750-0.3778],0.9681 [0.9647-0.9694],61 [56-77],0.3882,headline: mean [min-max] over 5 calibration sets of 416 rows,all 445 rows of batch 1 (no sampling),0.3758,0.9694,56.0
+Base (b1),INT8 static per-channel,126.8,0.3762 [0.3758-0.3775],0.9694 [0.9672-0.9700],53 [48-70],0.3876,headline: mean [min-max] over 5 calibration sets of 416 rows,all 445 rows of batch 1 (no sampling),0.3758,0.97,48.0
+Base (b1),INT8 dynamic (1 sample),114.3,0.3728,0.985,23,0.3872,deterministic (no calibration sampling),none,,,
+Best (b1to9),FP32,402.9,0.7294,1.0,0,,deterministic (no calibration sampling),none,,,
+Best (b1to9),INT8 static per-tensor,120.1,0.7280 [0.7153-0.7353],0.9528 [0.9019-0.9717],121 [70-257],,headline: mean [min-max] over 5 calibration sets of 416 rows,"416 random training rows, seed 100 (calib_indices.npy), single draw",0.7289,0.9669,86.0
+Best (b1to9),INT8 static per-channel,126.8,0.7284 [0.7186-0.7356],0.9547 [0.9078-0.9731],117 [68-245],,headline: mean [min-max] over 5 calibration sets of 416 rows,"416 random training rows, seed 100 (calib_indices.npy), single draw",0.7278,0.9675,84.0
+Best (b1to9),INT8 dynamic (1 sample),114.3,0.7308,0.995,11,,deterministic (no calibration sampling),none,,,
