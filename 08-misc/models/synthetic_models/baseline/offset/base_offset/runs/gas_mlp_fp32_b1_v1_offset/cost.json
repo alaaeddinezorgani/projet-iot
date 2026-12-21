@@ -1,0 +1,14 @@
+{
+  "params": 101382,
+  "size_kb": {
+    "pt": 404.8193359375,
+    "onnx": 402.9013671875
+  },
+  "latency_ms_median": {
+    "device": "x86_64 (CPU, onnxruntime CPUExecutionProvider, single sample)",
+    "runs": 100,
+    "warmup": 10,
+    "value": 0.05421200000910176
+  },
+  "edge": null
+}

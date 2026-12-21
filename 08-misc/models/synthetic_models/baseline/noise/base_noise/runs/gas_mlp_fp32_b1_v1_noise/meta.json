@@ -1,0 +1,54 @@
+{
+  "name": "gas_mlp_fp32_b1_v1_noise",
+  "author": "alaaeddine",
+  "date": "2026-12-20",
+  "base_model": null,
+  "arch": "MLP",
+  "arch_cfg": {
+    "in_dim": 128,
+    "hidden": 256,
+    "out_dim": 6,
+    "dropout": 0.2
+  },
+  "input_shape": [
+    1,
+    128
+  ],
+  "input_dtype": "float32",
+  "num_classes": 6,
+  "preprocessing": {
+    "type": "StandardScaler",
+    "file": "scaler.pkl"
+  },
+  "data": {
+    "dataset": "UCI gas sensor drift",
+    "train_batches": [
+      1
+    ],
+    "val_batches": [],
+    "test_batches": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "seed": 0,
+  "training": {
+    "epochs": 2,
+    "lr": 0.002,
+    "batch_size": 45
+  },
+  "compression": null,
+  "edge_deployable": false,
+  "formats": [
+    "pt",
+    "onnx"
+  ],
+  "notes": "Protocol A model: trained on batch 1 only. Last-epoch weights (no validation split, no checkpoint selection). No augmentation, label_smoothing=0. Retrained with logging; CPU result matches train_mlp."
+}
