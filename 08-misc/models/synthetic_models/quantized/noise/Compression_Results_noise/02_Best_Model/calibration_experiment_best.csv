@@ -1,0 +1,6 @@
+config,n_cal,acc,agreement_fp32
+minmax_random_20,20,0.5168,0.9664
+minmax_random_100,100,0.5101,1.0
+minmax_random_500,500,0.5101,1.0
+minmax_random_1087,1087,0.5034,0.9933
+minmax_batch9_only,113,0.5034,0.9933
