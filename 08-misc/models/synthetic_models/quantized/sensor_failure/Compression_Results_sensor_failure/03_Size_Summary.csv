@@ -1,0 +1,9 @@
+Model,Variant,file_bytes,file_KB
+Base,FP32,412571,402.9
+Base,Static INT8 per-tensor,123022,120.1
+Base,Static INT8 per-channel,129846,126.8
+Base,Dynamic INT8,117066,114.3
+Best,FP32,412571,402.9
+Best,Static INT8 per-tensor,123031,120.1
+Best,Static INT8 per-channel,129855,126.8
+Best,Dynamic INT8,117066,114.3
