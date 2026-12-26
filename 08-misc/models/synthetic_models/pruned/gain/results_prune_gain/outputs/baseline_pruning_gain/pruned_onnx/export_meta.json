@@ -1,0 +1,12 @@
+{
+ "kind": "gain",
+ "seed": 0,
+ "train_batches": "1-9",
+ "selection_batches": [
+  7,
+  8,
+  9
+ ],
+ "tol": 0.01,
+ "note": "ONNX = seed 0, entra\u00een\u00e9 sur les batches 1-9 uniquement"
+}
