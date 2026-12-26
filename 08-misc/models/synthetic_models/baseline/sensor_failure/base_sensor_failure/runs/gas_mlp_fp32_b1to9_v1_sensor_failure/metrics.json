@@ -1,0 +1,20 @@
+{
+  "eval_script": "gas_drift_02_baseline.ipynb: compute_metrics()",
+  "git_commit": "not a git repo",
+  "formats": {
+    "pt": {
+      "acc_per_batch": {
+        "10": 0.8657718120805369
+      },
+      "acc_mean": 0.8657718120805369,
+      "macro_f1": 0.7763391884206916
+    },
+    "onnx": {
+      "acc_per_batch": {
+        "10": 0.8657718120805369
+      },
+      "acc_mean": 0.8657718120805369,
+      "macro_f1": 0.7763391884206916
+    }
+  }
+}
