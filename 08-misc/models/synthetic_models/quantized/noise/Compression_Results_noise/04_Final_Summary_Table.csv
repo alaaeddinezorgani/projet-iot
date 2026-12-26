@@ -1,0 +1,9 @@
+model,variant,size_KB,acc_b10,agree_b10,flips_b10,acc_mean_b2_10,how_computed,packaged_model_calibration,packaged_acc_b10,packaged_agree_b10,packaged_flips_b10
+Base (b1),FP32,402.9,0.4966,1.0,0,0.6029,deterministic (no calibration sampling),none,,,
+Base (b1),INT8 static per-tensor,120.2,0.5020 [0.4966-0.5034],0.9705 [0.9664-0.9732],1 [0-3],0.6046,headline: mean [min-max] over 5 calibration sets of 160 rows,all 183 rows of batch 1 (no sampling),0.5034,0.9732,1.0
+Base (b1),INT8 static per-channel,126.8,0.5007 [0.4966-0.5034],0.9799 [0.9664-0.9866],1 [0-2],0.6056,headline: mean [min-max] over 5 calibration sets of 160 rows,all 183 rows of batch 1 (no sampling),0.5034,0.9866,1.0
+Base (b1),INT8 dynamic (1 sample),114.3,0.4899,0.9329,5,0.6041,deterministic (no calibration sampling),none,,,
+Best (b1to9),FP32,402.9,0.5101,1.0,0,,deterministic (no calibration sampling),none,,,
+Best (b1to9),INT8 static per-tensor,120.2,0.5074 [0.5034-0.5101],0.9933 [0.9866-1.0000],0 [0-1],,headline: mean [min-max] over 5 calibration sets of 160 rows,"160 random training rows, seed 100 (calib_indices.npy), single draw",0.5101,0.9933,0.0
+Best (b1to9),INT8 static per-channel,126.8,0.5087 [0.5034-0.5101],0.9946 [0.9799-1.0000],1 [0-3],,headline: mean [min-max] over 5 calibration sets of 160 rows,"160 random training rows, seed 100 (calib_indices.npy), single draw",0.5101,0.9933,0.0
+Best (b1to9),INT8 dynamic (1 sample),114.3,0.5168,0.9597,3,,deterministic (no calibration sampling),none,,,

@@ -1,0 +1,19 @@
+{
+  "eval_script": "Scenario_C_Distillation_b1_depuis_b1to9.ipynb",
+  "git_commit": "unknown",
+  "formats": {
+    "onnx": {
+      "acc_per_batch": {
+        "4": 0.3292,
+        "5": 0.3096,
+        "6": 0.2726,
+        "7": 0.2649,
+        "8": 0.2245,
+        "9": 0.2128,
+        "10": 0.3172
+      },
+      "acc_mean": 0.2758,
+      "macro_f1": 0.1631
+    }
+  }
+}

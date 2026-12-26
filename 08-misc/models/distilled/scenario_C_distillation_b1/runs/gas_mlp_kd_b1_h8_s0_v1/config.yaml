@@ -1,0 +1,37 @@
+model_name: gas_mlp_kd_b1_h8_s0_v1
+architecture:
+  type: MLP
+  in_dim: 128
+  hidden: 8
+  out_dim: 6
+training:
+  epochs: 40
+  batch_size: 64
+  lr: 0.001
+  optimizer: Adam
+  seed: 0
+dataset:
+  name: UCI gas sensor drift
+  train_batches:
+  - 1
+  val_batches:
+  - 2
+  - 3
+  test_batches:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+distillation:
+  teacher: gas_mlp_fp32_b1_v1
+  teacher_precision: fp32 (MLP 128-256-256-6 avec BatchNorm)
+  teacher_trained_on_batches:
+  - 1
+  temperature: 2.0
+  alpha: 0.7
+  loss: alpha*CE + (1-alpha)*T^2*KL(teacher||student)
+  distilled_on_batches:
+  - 1

@@ -1,0 +1,9 @@
+config,n_cal,mean,min,max
+minmax_pt,32,1.0,1.0,1.0
+minmax_pt,64,1.0,1.0,1.0
+minmax_pt,128,1.0,1.0,1.0
+minmax_pt,160,1.0,1.0,1.0
+percentile_pt,32,1.0,1.0,1.0
+percentile_pt,64,1.0,1.0,1.0
+percentile_pt,128,1.0,1.0,1.0
+percentile_pt,160,1.0,1.0,1.0

@@ -1,0 +1,19 @@
+{
+  "params": 4358,
+  "size_kb": {
+    "pt": null,
+    "onnx": 15.28,
+    "tflite": 11.99
+  },
+  "latency_ms_median": {
+    "device": "CPU",
+    "runs": 100,
+    "warmup": 10,
+    "value": 0.0244
+  },
+  "edge": {
+    "flash_kb": 11.99,
+    "ram_arena_kb": 12.84,
+    "target": "ESP32"
+  }
+}

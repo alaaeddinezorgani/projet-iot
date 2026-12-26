@@ -1,0 +1,15 @@
+{
+  "params": 546,
+  "size_kb": {
+    "pt": 4.45,
+    "onnx": 4.13,
+    "tflite": null
+  },
+  "latency_ms_median": {
+    "device": "CPU",
+    "runs": 100,
+    "warmup": 10,
+    "value": 0.0116
+  },
+  "edge": null
+}

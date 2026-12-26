@@ -1,0 +1,9 @@
+model_name: gas_mlp_int8_prune-ptq_v1
+base_model: gas_mlp_fp32_prune_v1
+compression:
+  method: prune-ptq
+  sparsity: 0.5
+  quant_mode: static
+  precision: int8
+  per_channel: true
+  calib_samples: 500

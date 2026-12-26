@@ -1,0 +1,15 @@
+optimizer: AdamW
+lr: 0.002
+weight_decay: 0.01
+epochs: 60
+batch_size_effective: 111
+batch_size_cap: 256
+loss: cross_entropy
+label_smoothing: 0.0
+augmentation: null
+scheduler: OneCycleLR(max_lr=lr)
+early_stopping: null
+hidden: 256
+dropout: 0.2
+seed: 0
+run_mode: full

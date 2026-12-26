@@ -1,0 +1,27 @@
+model_name: gas_mlp_nokd_b1to9_h16_s0_v1
+architecture:
+  type: MLP
+  in_dim: 128
+  hidden: 16
+  out_dim: 6
+training:
+  epochs: 40
+  batch_size: 64
+  lr: 0.001
+  optimizer: Adam
+  seed: 0
+dataset:
+  name: UCI gas sensor drift
+  train_batches:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  val_batches:
+  - 9
+  test_batches:
+  - 10

@@ -1,0 +1,64 @@
+{
+  "name": "gas_mlp_kd_b1to9_h4_s0_v1",
+  "author": "Nacer",
+  "date": "2026-11-30",
+  "base_model": "gas_mlp_fp32_b1to9_v1",
+  "arch": "MLP",
+  "arch_cfg": {
+    "in_dim": 128,
+    "hidden": 4,
+    "out_dim": 6
+  },
+  "input_shape": [
+    1,
+    128
+  ],
+  "input_dtype": "float32",
+  "num_classes": 6,
+  "preprocessing": {
+    "type": "StandardScaler",
+    "file": "scaler.pkl"
+  },
+  "data": {
+    "num_features": 128
+  },
+  "dataset": "UCI gas sensor drift",
+  "train_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "val_batches": [
+    9
+  ],
+  "test_batches": [
+    10
+  ],
+  "seed": 0,
+  "training": {
+    "epochs": 40,
+    "lr": 0.001,
+    "batch_size": 64
+  },
+  "compression": {
+    "method": "distillation",
+    "teacher": "gas_mlp_fp32_b1to9_v1",
+    "teacher_precision": "fp32",
+    "temperature": 8.0,
+    "alpha": 0.7,
+    "student_hidden": 4,
+    "params_ratio_vs_teacher": 185.68,
+    "onnx_size_ratio_vs_teacher": 95.49
+  },
+  "edge_deployable": false,
+  "formats": [
+    "pt",
+    "onnx"
+  ],
+  "notes": "Distilled student (KD) of the baseline gas_mlp_fp32_b1to9_v1 (teacher b1to9, trained on batches 1-9): T=8, alpha=0.7, student trained on batches 1-8 only (scenario b1to9)."
+}
