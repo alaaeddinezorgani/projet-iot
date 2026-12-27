@@ -3,8 +3,8 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 
-BASE = Path(".")
-OPT = BASE / "optimized_models"
+BASE = Path(".") / "dummy_models"
+OPT = Path(".") / "optimized_models"
 
 MODELS = [
     "dummy_mlp_fp32_v1",

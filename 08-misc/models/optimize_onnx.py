@@ -2,8 +2,8 @@
 from pathlib import Path
 import onnxruntime as ort
 
-BASE_DIR = Path(".")
-OUTPUT_DIR = BASE_DIR / "optimized_models"
+BASE_DIR = Path(".") / "dummy_models"
+OUTPUT_DIR = Path(".") / "optimized_models"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 MODELS = [

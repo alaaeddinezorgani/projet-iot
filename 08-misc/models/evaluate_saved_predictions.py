@@ -7,10 +7,10 @@ import numpy as np
 
 
 MODELS = {
-    "FP32": ("dummy_mlp_fp32_v1/predictions.npz", "logits_onnx"),
-    "FP16": ("dummy_mlp_fp16_ptq_v1/predictions.npz", "logits_onnx"),
-    "INT8_static": ("dummy_mlp_int8_ptq_v1/predictions.npz", "logits_onnx"),
-    "INT8_dynamic": ("dummy_mlp_int8_ptq_v2/predictions.npz", "logits_onnx"),
+    "FP32": ("dummy_models/dummy_mlp_fp32_v1/predictions.npz", "logits_onnx"),
+    "FP16": ("dummy_models/dummy_mlp_fp16_ptq_v1/predictions.npz", "logits_onnx"),
+    "INT8_static": ("dummy_models/dummy_mlp_int8_ptq_v1/predictions.npz", "logits_onnx"),
+    "INT8_dynamic": ("dummy_models/dummy_mlp_int8_ptq_v2/predictions.npz", "logits_onnx"),
 }
 
 results = []

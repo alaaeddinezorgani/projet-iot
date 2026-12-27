@@ -12,7 +12,7 @@ import psutil
 
 
 # Configuration du benchmark
-MODELS_DIR = Path(".")
+MODELS_DIR = Path(".") / "dummy_models"
 OUTPUT_DIR = Path("benchmark_results")
 
 WARMUP_RUNS = 100
