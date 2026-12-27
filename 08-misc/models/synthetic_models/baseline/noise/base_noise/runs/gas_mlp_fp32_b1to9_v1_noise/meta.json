@@ -1,7 +1,7 @@
 {
   "name": "gas_mlp_fp32_b1to9_v1_noise",
   "author": "alaaeddine",
-  "date": "2026-12-20",
+  "date": "2026-12-26",
   "base_model": null,
   "arch": "MLP",
   "arch_cfg": {
@@ -40,7 +40,7 @@
   },
   "seed": 0,
   "training": {
-    "epochs": 2,
+    "epochs": 60,
     "lr": 0.002,
     "batch_size": 256
   },

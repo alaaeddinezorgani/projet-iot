@@ -1,7 +1,7 @@
 optimizer: AdamW
 lr: 0.002
 weight_decay: 0.01
-epochs: 2
+epochs: 60
 batch_size_effective: 256
 batch_size_cap: 256
 loss: cross_entropy

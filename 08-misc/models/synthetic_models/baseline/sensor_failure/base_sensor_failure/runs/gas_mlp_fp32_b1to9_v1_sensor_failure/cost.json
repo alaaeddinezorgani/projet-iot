@@ -8,7 +8,7 @@
     "device": "x86_64 (CPU, onnxruntime CPUExecutionProvider, single sample)",
     "runs": 100,
     "warmup": 10,
-    "value": 0.0546904999509934
+    "value": 0.041963499995745224
   },
   "edge": null
 }

@@ -1,0 +1,16 @@
+{
+ "dataset": "uci_gas_drift",
+ "seed": 0,
+ "train_batches": "1-9",
+ "validation_folds": [
+  7,
+  8,
+  9
+ ],
+ "tol": 0.01,
+ "onnx_file_bytes": {
+  "mlp_prune_struct_structured_h192_ft10.onnx": 261019,
+  "mlp_prune_unstruct_global_unstructured_global_s0.50_ft10.onnx": 412571
+ },
+ "note": "ONNX = seed 0, entra\u00een\u00e9 sur les batches 1-9 uniquement"
+}
