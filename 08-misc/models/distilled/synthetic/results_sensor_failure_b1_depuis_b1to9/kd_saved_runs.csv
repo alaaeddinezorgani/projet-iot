@@ -1,0 +1,9 @@
+run,tier,method,seed,hidden,params,T,alpha,size_kb_pt,size_kb_onnx,latency_ms_median,acc_mean,macro_f1,parity_torch_onnx
+gas_mlp_kd_sensor_failure_b1_depuis_b1to9_h32_s0_v1,S32,kd,0,32,4326,2.000000,0.700000,19.130000,18.910000,0.006600,0.782100,0.710900,True
+gas_mlp_nokd_sensor_failure_b1_depuis_b1to9_h32_s0_v1,S32,baseline,0,32,4326,,,19.130000,18.910000,0.005000,0.823000,0.764200,True
+gas_mlp_kd_sensor_failure_b1_depuis_b1to9_h16_s0_v1,S16,kd,0,16,2166,2.000000,0.700000,10.700000,10.470000,0.004900,0.750500,0.679900,True
+gas_mlp_nokd_sensor_failure_b1_depuis_b1to9_h16_s0_v1,S16,baseline,0,16,2166,,,10.700000,10.470000,0.004800,0.799600,0.738300,True
+gas_mlp_kd_sensor_failure_b1_depuis_b1to9_h8_s0_v1,S8,kd,0,8,1086,2.000000,0.700000,6.510000,6.250000,0.006800,0.724500,0.604300,True
+gas_mlp_nokd_sensor_failure_b1_depuis_b1to9_h8_s0_v1,S8,baseline,0,8,1086,,,6.510000,6.250000,0.005000,0.743700,0.630500,True
+gas_mlp_kd_sensor_failure_b1_depuis_b1to9_h4_s0_v1,S4,kd,0,4,546,2.000000,0.700000,4.450000,4.130000,0.004700,0.543500,0.372700,True
+gas_mlp_nokd_sensor_failure_b1_depuis_b1to9_h4_s0_v1,S4,baseline,0,4,546,,,4.450000,4.130000,0.009100,0.544600,0.368300,True
