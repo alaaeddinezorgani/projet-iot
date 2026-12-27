@@ -1,0 +1,229 @@
+{
+  "kind": "gain",
+  "scenario": "b1_depuis_b1to9",
+  "author": "Nacer",
+  "date": "2026-12-27",
+  "quick_test": false,
+  "teacher": {
+    "key": "b1to9",
+    "name": "gas_mlp_fp32_b1to9_v1_gain",
+    "precision": "fp32",
+    "architecture": "MLP 128-256-256-6 avec BatchNorm",
+    "model_pt_sha256_16": "72ffcd07430bef77",
+    "trained_on_batches": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "scaler": "recalculé sur toutes les lignes de les batches 1-9 (formule de l'entraînement du teacher ; identique à son scaler.pkl)",
+    "params": 101382,
+    "onnx_kb": 395.48,
+    "weights_kb": 392.04,
+    "acc_on_student_train_batches": 1.0,
+    "acc_on_student_val_batches": 1.0,
+    "acc_mean_test": 0.9693192713326942,
+    "macro_f1_test": 0.9624355143323632,
+    "acc_per_batch": {
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 0.785234899328859
+    },
+    "test_batches_seen_by_teacher": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "epochs_in_meta": 60,
+    "acc_per_batch_reported_by_author": {
+      "10": 0.7852
+    },
+    "acc_per_batch_measured_here": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 0.7852
+    },
+    "max_gap_pt_on_unseen_batches": 0.0,
+    "note": "model.pt de la baseline synthetique de Hadil (PR fusionnee). Il a appris sur TOUTES les lignes (val comprise) des batches indiques."
+  },
+  "data": {
+    "csv": "synthetic_gain.csv",
+    "rows": 1236,
+    "rows_per_batch": {
+      "1": 183,
+      "2": 113,
+      "3": 113,
+      "4": 113,
+      "5": 113,
+      "6": 113,
+      "7": 113,
+      "8": 113,
+      "9": 113,
+      "10": 149
+    },
+    "split": "par ligne : train = val==0 (batches de train), val = val==1 (batches de val), test = val==0 (batches de test) ; aucune mesure (row_id) partagee",
+    "n_train": 149,
+    "n_val": 40,
+    "n_test": 707,
+    "corruption_seeds_in_file": [
+      0
+    ]
+  },
+  "student_preprocessing": "StandardScaler fit sur les lignes val=0 de le batch 1 seulement (jamais celui du teacher)",
+  "students": {
+    "S32": {
+      "hidden": 32,
+      "params": 4326,
+      "onnx_kb": 18.91,
+      "weights_kb": 16.9,
+      "ratio_params_vs_teacher": 23.44,
+      "ratio_onnx_kb_vs_teacher": 20.92,
+      "ratio_weights_kb_vs_teacher": 23.2
+    },
+    "S16": {
+      "hidden": 16,
+      "params": 2166,
+      "onnx_kb": 10.47,
+      "weights_kb": 8.46,
+      "ratio_params_vs_teacher": 46.81,
+      "ratio_onnx_kb_vs_teacher": 37.79,
+      "ratio_weights_kb_vs_teacher": 46.33
+    },
+    "S8": {
+      "hidden": 8,
+      "params": 1086,
+      "onnx_kb": 6.25,
+      "weights_kb": 4.24,
+      "ratio_params_vs_teacher": 93.35,
+      "ratio_onnx_kb_vs_teacher": 63.33,
+      "ratio_weights_kb_vs_teacher": 92.41
+    },
+    "S4": {
+      "hidden": 4,
+      "params": 546,
+      "onnx_kb": 4.13,
+      "weights_kb": 2.13,
+      "ratio_params_vs_teacher": 185.68,
+      "ratio_onnx_kb_vs_teacher": 95.67,
+      "ratio_weights_kb_vs_teacher": 183.81
+    }
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size": 64,
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "checkpoint": "meilleur val_acc (lignes val=1 de batches 2-3), >="
+  },
+  "distillation": {
+    "loss": "alpha*CE + (1-alpha)*T^2*KL(softmax(t/T)||softmax(s/T))",
+    "T_grid": [
+      2,
+      4,
+      8
+    ],
+    "alpha_grid": [
+      0.1,
+      0.3,
+      0.5,
+      0.7
+    ],
+    "tune_seeds": [
+      100,
+      101
+    ],
+    "tune_per_tier": false,
+    "selected": {
+      "S32": {
+        "T": 2.0,
+        "alpha": 0.7
+      },
+      "S16": {
+        "T": 2.0,
+        "alpha": 0.7
+      },
+      "S8": {
+        "T": 2.0,
+        "alpha": 0.7
+      },
+      "S4": {
+        "T": 2.0,
+        "alpha": 0.7
+      }
+    }
+  },
+  "evaluation": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "save_seeds": [
+      0
+    ],
+    "train_batches": [
+      1
+    ],
+    "val_batches": [
+      2,
+      3
+    ],
+    "test_batches": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "test_sizes": {
+      "4": 93,
+      "5": 93,
+      "6": 93,
+      "7": 93,
+      "8": 93,
+      "9": 93,
+      "10": 149
+    },
+    "acc_mean": "moyenne des accuracies par batch",
+    "macro_f1": "sur le test (batches 4-10) concaténé",
+    "fidelity": "% de prédictions identiques à celles du teacher (jamais utilisé pour entraîner ni choisir)"
+  },
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "numpy": "2.5.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.29.0"
+  }
+}

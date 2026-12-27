@@ -1,0 +1,9 @@
+run,tier,method,seed,hidden,params,T,alpha,size_kb_pt,size_kb_onnx,latency_ms_median,acc_mean,macro_f1,parity_torch_onnx
+gas_mlp_kd_noise_b1_h32_s0_v1,S32,kd,0,32,4326,8.000000,0.700000,19.130000,18.910000,0.006000,0.732200,0.681800,True
+gas_mlp_nokd_noise_b1_h32_s0_v1,S32,baseline,0,32,4326,,,19.130000,18.910000,0.009700,0.730300,0.690500,True
+gas_mlp_kd_noise_b1_h16_s0_v1,S16,kd,0,16,2166,8.000000,0.700000,10.700000,10.470000,0.009500,0.734300,0.703100,True
+gas_mlp_nokd_noise_b1_h16_s0_v1,S16,baseline,0,16,2166,,,10.700000,10.470000,0.006100,0.706500,0.673500,True
+gas_mlp_kd_noise_b1_h8_s0_v1,S8,kd,0,8,1086,8.000000,0.700000,6.510000,6.250000,0.006500,0.664600,0.570600,True
+gas_mlp_nokd_noise_b1_h8_s0_v1,S8,baseline,0,8,1086,,,6.510000,6.250000,0.009300,0.679400,0.622500,True
+gas_mlp_kd_noise_b1_h4_s0_v1,S4,kd,0,4,546,8.000000,0.700000,4.450000,4.130000,0.009400,0.487100,0.368300,True
+gas_mlp_nokd_noise_b1_h4_s0_v1,S4,baseline,0,4,546,,,4.450000,4.130000,0.005600,0.517000,0.398500,True
