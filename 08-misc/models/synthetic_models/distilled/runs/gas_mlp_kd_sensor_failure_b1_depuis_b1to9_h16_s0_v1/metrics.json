@@ -1,0 +1,19 @@
+{
+  "eval_script": "Scenario_C_Distillation_synthetic.ipynb (KIND=sensor_failure, SCENARIO=b1_depuis_b1to9)",
+  "git_commit": "unknown",
+  "formats": {
+    "onnx": {
+      "acc_per_batch": {
+        "4": 0.8495,
+        "5": 0.8172,
+        "6": 0.8172,
+        "7": 0.7957,
+        "8": 0.7849,
+        "9": 0.6237,
+        "10": 0.7114
+      },
+      "acc_mean": 0.7714,
+      "macro_f1": 0.7052
+    }
+  }
+}
