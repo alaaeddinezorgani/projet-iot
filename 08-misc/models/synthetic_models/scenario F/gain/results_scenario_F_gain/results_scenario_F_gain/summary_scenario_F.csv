@@ -1,0 +1,4 @@
+arch,acc,f1_macro
+LogReg,0.717,0.6763
+MLP-64-32,0.7892,0.7385
+RandomForest,0.7395,0.6393
