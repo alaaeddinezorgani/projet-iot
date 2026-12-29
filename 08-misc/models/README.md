@@ -14,7 +14,9 @@ All experiment artifacts for **Compression Under Drift** (team Blueberry Pi): co
 ├── pruned/                    # UCI unstructured & structured pruning
 ├── distilled/                 # UCI knowledge distillation (S32–S4)
 ├── synthetic_models/
-│   ├── baseline/<k>/          # FP32 baseline per corruption (<k> = gain|noise|offset|sensor_failure)
+│   ├── baseline/
+│   │   ├── <k>/                   # FP32 baseline per corruption (<k> = gain|noise|offset|sensor_failure)
+│   │   └── scenarios-b-to-g/{B..G}/<k>/  # Synthetic drift-study scenarios B–G per corruption
 │   ├── quantized/<k>/         # INT8 quantization per corruption
 │   ├── pruned/<k>/            # Pruning per corruption
 │   └── distilled/             # GELU-corrected synthetic KD (results_*, runs/, summary/)
@@ -30,6 +32,7 @@ All experiment artifacts for **Compression Under Drift** (team Blueberry Pi): co
 | Branch | UCI (real) | Synthetic (`<k>` ∈ `gain`, `noise`, `offset`, `sensor_failure`) |
 |---|---|---|
 | Base (FP32) | `base/uci/baseline/outputs/baseline/` | `synthetic_models/baseline/<k>/base_<k>/outputs/baseline_<k>/` |
+| Base Scenarios B–G | `base/scenarios-b-to-g/{B..G}/results_scenario_{B..G}/` | `synthetic_models/baseline/scenarios-b-to-g/{B..G}/<k>/results_scenario_{B..G}_<k>/` |
 | Quantized | `quantized/` | `synthetic_models/quantized/<k>/Compression_Results_<k>/` |
 | Pruned | `pruned/results_prune/outputs/baseline/` | `synthetic_models/pruned/<k>/results_prune_<k>/outputs/baseline_pruning_<k>/` |
 | Distilled | `distilled/scenario_C_distillation_{b1,b1to9,b1_depuis_b1to9}/results_*/` | `synthetic_models/distilled/results_<k>_{b1,b1to9,b1_depuis_b1to9}/` and `summary/` |
